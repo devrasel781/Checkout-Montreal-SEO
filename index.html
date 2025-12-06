@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout Demo</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 40px;
+    }
+    .checkout-container {
+      max-width: 1100px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      border-radius: 10px;
+    }
+    h2 {
+      margin-bottom: 15px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      background: #d1205a;
+      color: #fff;
+      padding: 14px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .shipping-box {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .summary {
+      background: #fafafa;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .summary p {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+    }
+
+    .total {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .payment-box {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .pay-now {
+      background: #d1205a;
+      color: white;
+      width: 100%;
+      padding: 15px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+  <!-- LEFT SIDE -->
+  <div>
+
+    <h2>Shipping Address</h2>
+
+    <div class="row">
+      <input type="text" placeholder="First name">
+      <input type="text" placeholder="Last name">
+    </div>
+
+    <input type="text" placeholder="Address">
+    <input type="text" placeholder="Apartment, suite, etc. (optional)">
+
+    <div class="row">
+      <input type="text" placeholder="City">
+      <input type="text" placeholder="Province">
+    </div>
+
+    <input type="text" placeholder="Postal code">
+
+    <button class="btn" id="calcShip">Calculate Shipping</button>
+
+    <h2 style="margin-top:25px;">Shipping Method</h2>
+
+    <div class="shipping-box">
+      <label><input type="radio" name="ship" value="12.95" checked> Canada Post (Expedited)</label>
+      <strong>$12.95</strong>
+    </div>
+
+    <div class="shipping-box">
+      <label><input type="radio" name="ship" value="9.95"> UPS (Standard)</label>
+      <strong>$9.95</strong>
+    </div>
+
+    <div class="shipping-box">
+      <label><input type="radio" name="ship" value="0"> Free Shipping (Orders $75+)</label>
+      <strong>$0.00</strong>
+    </div>
+
+    <h2 style="margin-top:25px;">Payment</h2>
+
+    <div class="payment-box">
+      <label><input type="radio" name="pay" checked> Credit Card</label>
+      <input type="text" placeholder="Card number">
+      <div class="row">
+        <input type="text" placeholder="MM / YY">
+        <input type="text" placeholder="CVV">
+      </div>
+    </div>
+
+    <div class="payment-box">
+      <label><input type="radio" name="pay"> PayPal</label>
+    </div>
+
+    <div class="payment-box">
+      <label><input type="radio" name="pay"> Stripe</label>
+    </div>
+
+    <button class="pay-now">Pay Now</button>
+
+  </div>
+
+
+  <!-- RIGHT SIDE -->
+  <div class="summary">
+
+    <h2>Order Summary</h2>
+
+    <p><span>Handmade Candle</span> <span>$32.95</span></p>
+    <p><span>Scented Candle</span> <span>$58.90</span></p>
+
+    <hr>
+
+    <p><span>Subtotal</span> <span id="subtotal">$91.85</span></p>
+    <p><span>Shipping</span> <span id="shipping">$12.95</span></p>
+    <p><span>GST</span> <span id="tax">$4.59</span></p>
+
+    <hr>
+
+    <p class="total"><span>Total</span> <span id="total">$118.55</span></p>
+
+  </div>
+
+</div>
+
+
+<script>
+  function updateTotal(shipping) {
+    let subtotal = 91.85;
+    let tax = 4.59;
+    let total = subtotal + tax + parseFloat(shipping);
+    $("#shipping").text("$" + shipping);
+    $("#total").text("$" + total.toFixed(2));
+  }
+
+  $('input[name="ship"]').change(function () {
+    let shipCost = $('input[name="ship"]:checked').val();
+    updateTotal(shipCost);
+  });
+
+  $("#calcShip").click(function () {
+    alert("Shipping calculated successfully ✅");
+  });
+</script>
+
+</body>
+</html>
